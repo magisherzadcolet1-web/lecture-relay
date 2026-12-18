@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture Relay · Follow the room</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/" aria-label="Lecture Relay home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Lecture Relay</a>
+  <span id="status">Classroom tools</span>
+</header>
+<main>
+<section id="home">
+  <div class="intro">
+    <div class="eyebrow">01 &nbsp; / &nbsp; Live classroom</div>
+    <h1>Stay with<br>the <em>lecture.</em></h1>
+    <p>Follow the slides, catch a missed sentence and flag a question without raising your hand.</p>
+    <form id="join">
+      <label for="code">Class code</label>
+      <div class="row"><input id="code" maxlength="6" pattern="[a-zA-Z0-9]{6}" placeholder="ABC123" autocomplete="off" required><button>Join class →</button></div>
+    </form>
+    <div class="row actions"><button class="link" id="teach">Start a class</button><button class="link" id="demo">Try the demo →</button></div>
+    <form id="create" hidden>
+      <label for="title">Lecture title</label>
+      <div class="row"><input id="title" maxlength="72" placeholder="Introduction to sound" required><button>Start →</button></div>
+      <small>Anyone with the code can see this session. Use public teaching material only.</small>
+    </form>
+  </div>
+  <div class="preview" aria-label="Example classroom slide">
+    <div class="frame">
+      <div class="bar"><span class="dot">Sample lecture</span><span>02 / 03</span></div>
+      <div class="wave">
+        <span>PHYSICS &nbsp; / &nbsp; 101</span>
+        <h2>Sound waves</h2>
+        <svg viewBox="0 0 360 134" role="img" aria-label="Two waves with different frequencies">
+          <path d="M0 67H360" stroke="#fdfcf8" stroke-opacity=".35" stroke-dasharray="4 5"/>
+          <path d="M0 67Q30 -33 60 67T120 67T180 67T240 67T300 67T360 67" stroke="#e7fa9d" stroke-width="4" fill="none"/>
+          <path d="M0 67Q60 3 120 67T240 67T360 67" stroke="#f6b590" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+      <div class="quote">“Higher frequency means more cycles per second. We hear that as a higher pitch.”</div>
+    </div>
+  </div>
+</section>
+<section id="room" hidden>
+  <div class="bar heading"><div><div class="eyebrow" id="role"></div><h2 id="roomTitle"></h2></div>
+    <div class="row"><strong id="roomCode"></strong><button class="quiet" id="copy">Copy link</button></div>
+  </div>
+  <div class="grid">
+    <article>
+      <div class="stage">
+        <img id="picture" alt="Slide shared by the lecturer" hidden>
+        <div id="blank">Waiting for the first slide</div>
+      </div>
+      <div class="bar nav">
+        <button id="prev" class="quiet" aria-label="Previous slide">←</button>
+        <b id="position"></b>
+        <button id="next" class="quiet" aria-label="Next slide">→</button>
+        <button id="latest" class="link">Latest slide</button>
+      </div>
+      <div class="eyebrow">Slide notes</div>
+      <div id="caption"></div>
+      <div class="row"><button id="flag">I'm lost</button><span id="count"></span></div>
+    </article>
+    <aside>
+      <div id="studio" hidden>
+        <h3>Presenter desk</h3>
+        <p>Edits apply to the latest slide.</p>
+        <label for="file">New slide from an image</label>
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+        <div class="row"><button id="add">Add slide</button><button id="capture" class="quiet">Capture screen</button></div>
+        <label for="notes">Notes for the latest slide</label>
+        <textarea id="notes" rows="4" maxlength="1500" placeholder="Write the key point here…"></textarea>
+        <button id="save">Share notes</button>
+        <button class="link danger" id="end">End class</button>
+        <div id="speech" hidden>
+          <label for="lang">Optional live dictation</label>
+          <div class="row"><select id="lang"><option value="en-US">English</option><option value="es-ES">Español</option><option value="fr-FR">Français</option></select>
+          <button id="mic" class="quiet">Start dictation</button></div>
+          <small>Your browser may send audio to its speech service. Final sentences are shared with the class.</small>
+        </div>
+      </div>
+      <h3>Find a moment</h3>
+      <label for="find">Search slide notes</label>
+      <input id="find" type="search" placeholder="Try a keyword…">
+      <div id="results"></div>
+    </aside>
+  </div>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+</main>
+<footer>Lecture Relay &nbsp; / &nbsp; Independent prototype &nbsp; · &nbsp; No account required</footer>
+</body></html>

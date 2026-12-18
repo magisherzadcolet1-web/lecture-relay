@@ -1,0 +1,13 @@
+{
+  "name": "lecture-relay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent classroom prototype for slides, notes and anonymous feedback",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test.mjs"
+  }
+}
